@@ -30,7 +30,13 @@ bool initCamera() {
     config.frame_size   = FRAMESIZE_UXGA;
     config.jpeg_quality = 8;
     config.fb_count     = 2;
-    Serial.println("PSRAM found — UXGA mode");
+
+    // Keep camera framebuffers in PSRAM and always retain the newest frame.
+    // This avoids relying on stale queued buffers.
+    config.fb_location  = CAMERA_FB_IN_PSRAM;
+    config.grab_mode    = CAMERA_GRAB_LATEST;
+
+    Serial.println("PSRAM found — UXGA mode, latest-frame buffering");
   } else {
     config.frame_size   = FRAMESIZE_SVGA;
     config.jpeg_quality = 10;
